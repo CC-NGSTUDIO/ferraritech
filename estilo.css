@@ -1,0 +1,352 @@
+
+/* ── Tokens: identidade da Ferraritech (manual da marca) ─────────────────── */
+:root {
+  --fundo: #1A1A1A;          /* Preto carvão do manual (mesma cor dos prompts das imagens) */
+  --fundo-2: #3B4550;        /* Grafite */
+  --texto: #F7F7F5;
+  --texto-suave: #b4b8bd;
+  --acento: #F04E23;         /* Laranja chama */
+  --acento-forte: #ff7a4f;   /* laranja mais claro para texto pequeno sobre o escuro (contraste) */
+  --acento-texto: #ffffff;
+  --azul: #3B4550;
+  --linha: rgb(247 247 245 / 0.1);
+  --painel: rgb(30 31 33 / 0.86); /* sem vidro ao vivo fora do vídeo (desempenho) */
+  --sombra: 0 24px 50px -24px rgb(0 0 0 / .7);
+  --mistura: lighten;
+
+  --fonte-titulo: "Expose", "Poppins", system-ui, sans-serif;
+  --fonte-texto: "Poppins", system-ui, sans-serif;
+
+  --raio: 18px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --largura: 1240px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --mola: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 clamp(15px, 1vw, 17px)/1.7 var(--fonte-texto);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+/* Grão leve: tira o aspecto "liso de IA" (parado, sem animação) */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; line-height: 1.02; margin: 0 0 .45em; letter-spacing: -.01em; text-wrap: balance; }
+h1, h2 { color: var(--texto); }
+h1 em, h2 em, .destaque em { font-style: normal; color: var(--acento); }
+strong { color: var(--texto); font-weight: 600; }
+h1 { font-size: clamp(38px, 6vw, 92px); }
+h2 { font-size: clamp(34px, 4.4vw, 66px); }
+h3 { font-size: clamp(24px, 2vw, 30px); }
+p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
+
+/* ── Topo ──────────────────────────────────────────────────────────────── */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px var(--gutter);
+  transition: background .4s var(--ease), box-shadow .4s;
+}
+.topo.rolou { background: rgb(26 26 26 / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--linha); }
+.marca { text-decoration: none; display: flex; align-items: center; }
+.marca-logo { height: 24px; width: auto; }
+.menu { display: flex; gap: 28px; align-items: center; }
+
+/* ── Abertura cinematográfica ──────────────────────────────────────────── */
+.cine { position: relative; height: var(--altura, 400vh); }
+.cine-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--fundo); }
+.cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cine-vinheta {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(26 26 26 / .6), transparent 18%),
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / .45) 100%),
+    linear-gradient(to bottom, transparent 74%, var(--fundo) 100%);
+}
+.momento {
+  position: absolute; inset: auto var(--gutter) 10vh; max-width: 440px;
+  opacity: 0; transform: translateY(24px) scale(.96); filter: blur(6px);
+  transition: opacity .6s var(--ease), transform .8s var(--mola), filter .6s var(--ease);
+  pointer-events: none;
+}
+.momento.ativo { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.momento--direita { left: auto; right: var(--gutter); }
+.momento--centro { left: 50%; right: auto; transform: translate(-50%, 24px) scale(.96); text-align: center; width: min(460px, calc(100% - 2 * var(--gutter))); }
+.momento--centro.ativo { transform: translate(-50%, 0); }
+.titulo-abertura { margin-bottom: .25em; font-size: clamp(34px, 3.6vw, 54px); }
+.apoio { font-size: clamp(14px, 1vw, 16px); margin: 0; color: var(--texto); }
+.destaque { font-family: var(--fonte-titulo); font-weight: 500; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.2; color: var(--texto); margin: 0 0 .7em; }
+.destaque:last-child { margin: 0; }
+.cine-dica {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--acento-forte);
+  transition: opacity .5s;
+}
+.cine-dica span { width: 2px; height: 38px; border-radius: 2px; background: linear-gradient(var(--acento), transparent); animation: dica 2s var(--ease) 5; }
+@keyframes dica { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.cine.andou .cine-dica { opacity: 0; }
+
+/* ── Faixa com o padrão de F's (o ícone da marca repetido) ─────────────── */
+/* Corre em loop como a faixa do site da Matilde; o app.js pausa quando sai da tela.
+   O trilho é uma tira repetida um bloco mais larga que a tela e anda exatamente
+   um bloco (1604 x 90 px no arquivo), então a emenda nunca aparece. */
+.faixa {
+  --alt: 54px; --bloco: calc(var(--alt) * 1604 / 90);
+  height: 64px; margin: 0; overflow: hidden; contain: paint; background: #F7F7F5;
+  border-block: 4px solid var(--acento);
+}
+.faixa-trilho {
+  height: 100%; width: calc(100% + var(--bloco));
+  background: url("assets/marca/padrao.webp") repeat-x left center / auto var(--alt);
+  animation: faixa 20s linear infinite paused; will-change: transform;
+}
+.faixa--volta .faixa-trilho { animation-direction: reverse; }
+.faixa.rodando .faixa-trilho { animation-play-state: running; }
+@keyframes faixa { to { transform: translate3d(calc(-1 * var(--bloco)), 0, 0); } }
+
+/* ── Painéis (todo texto mora num painel) ──────────────────────────────── */
+.painel {
+  position: relative;
+  background: var(--painel);
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(26px, 3.2vw, 48px);
+  box-shadow: var(--sombra);
+}
+/* Vidro ao vivo só nos painéis pequenos sobre o vídeo */
+.painel--vidro {
+  background: rgb(26 26 26 / .58);
+  border-color: rgb(247 247 245 / .12);
+  padding: clamp(18px, 1.8vw, 28px);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.painel > :last-child { margin-bottom: 0; }
+.rotulo { display: block; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--acento-forte); margin-bottom: 16px; }
+.rotulo::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--acento); vertical-align: 4px; margin-right: 12px; }
+
+/* Selos do serviço (peça original, garantia, etiqueta) */
+.selos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.selos li {
+  font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  padding: 9px 14px 9px 12px; border-radius: 999px; border: 1px solid rgb(240 78 35 / .45); color: var(--texto);
+  display: flex; align-items: center; gap: 8px;
+}
+/* chama do logo como marcador */
+.selos li::before {
+  content: ""; width: 10px; height: 13px; background: var(--acento); flex: none;
+  -webkit-mask: url("assets/marca/chama.svg") center / contain no-repeat; mask: url("assets/marca/chama.svg") center / contain no-repeat;
+}
+.nota { margin: 22px 0 0; font-size: 14px; padding-top: 18px; border-top: 1px solid var(--linha); }
+
+/* ── Seções ────────────────────────────────────────────────────────────── */
+.secao {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100vh; padding: 18vh var(--gutter);
+  display: grid; align-content: center;
+  grid-template-columns: minmax(0, 1fr); /* sem isso a grade dos cartões estourava a largura no celular */
+}
+.secao-grade { width: 100%; max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 560px) 1fr; }
+.secao-grade--direita { grid-template-columns: 1fr minmax(0, 560px); }
+.secao-grade--direita > .painel { grid-column: 2; }
+.secao--larga { gap: 24px; justify-items: center; }
+.painel--cabecalho { width: 100%; max-width: var(--largura); }
+.cartoes { width: 100%; max-width: var(--largura); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.cartao { transition: transform .6s var(--mola), border-color .4s, box-shadow .5s; overflow: hidden; }
+/* linha laranja que acende embaixo do cartão no hover, como uma chama acendendo */
+.cartao::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+.cartao-num { display: block; font-family: var(--fonte-titulo); font-weight: 700; font-size: 15px; letter-spacing: .1em; color: var(--acento); margin-bottom: 18px; }
+.cartao h3 { margin-bottom: .4em; }
+.cartao:hover { transform: translateY(-6px); border-color: rgb(240 78 35 / .4); box-shadow: 0 30px 60px -26px rgb(240 78 35 / .35); }
+.cartao:hover::after { transform: scaleX(1); }
+.passos { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: p; display: grid; gap: 20px; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 46px 1fr; column-gap: 12px; }
+.passos li::before {
+  content: counter(p); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--fonte-titulo); font-weight: 700; font-size: 17px;
+  color: #fff; background: var(--acento);
+}
+.passos li:nth-child(even)::before { background: var(--azul); border: 1px solid rgb(247 247 245 / .18); }
+.passos strong { font-weight: 600; }
+.passos span { color: var(--texto-suave); }
+
+/* ── Arte: imagens fundidas ao fundo (nunca retângulo com borda) ───────── */
+.arte {
+  position: absolute; z-index: -1; pointer-events: none;
+  object-fit: cover; mix-blend-mode: var(--mistura);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* Margem em cima e embaixo: com o parallax, a borda dissolvida nunca é cortada pela seção */
+.arte--direita, .arte--esquerda { top: 8%; bottom: 8%; width: 64vw; height: 84%; }
+.arte--direita {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 40%, transparent 96%), linear-gradient(to bottom, transparent, #000 20%, #000 74%, transparent);
+          mask-image: linear-gradient(to left, #000 40%, transparent 96%), linear-gradient(to bottom, transparent, #000 20%, #000 74%, transparent);
+}
+.arte--esquerda {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 96%), linear-gradient(to bottom, transparent, #000 20%, #000 74%, transparent);
+          mask-image: linear-gradient(to right, #000 40%, transparent 96%), linear-gradient(to bottom, transparent, #000 20%, #000 74%, transparent);
+}
+.arte--fundo {
+  inset: 6% 0; width: 100%; height: 88%; opacity: .6;
+  /* closest-side: a elipse zera exatamente na borda, então nunca sobra linha reta */
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+          mask-image: radial-gradient(closest-side, #000 35%, transparent 100%), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.arte--suave { opacity: .45; }
+.arte--vivo { opacity: .95; }
+/* O registro de gás fica no lado esquerdo da foto: ancora o recorte ali */
+.arte--ancora-esq { object-position: 0% 50%; }
+.arte[data-parallax] { will-change: transform; }
+
+/* ── Contato ───────────────────────────────────────────────────────────── */
+.secao--contato { justify-items: center; }
+.painel--form { width: 100%; max-width: 760px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.campo { display: grid; gap: 6px; }
+.campo--inteiro { grid-column: 1 / -1; }
+.campo label { font-size: 13px; font-weight: 500; color: var(--texto-suave); }
+.campo input, .campo textarea {
+  width: 100%; font: inherit; color: var(--texto);
+  background: var(--fundo); border: 1.5px solid var(--linha); border-radius: 16px;
+  padding: 14px 16px; transition: border-color .3s, box-shadow .3s; resize: vertical;
+}
+.campo input, .campo textarea { background: rgb(0 0 0 / .28); border-radius: 12px; }
+.campo textarea::placeholder { color: rgb(180 184 189 / .55); }
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 4px rgb(240 78 35 / .18); }
+.campo.erro input { border-color: #d63a3a; }
+.pote { position: absolute; left: -9999px; }
+.form-status { min-height: 1.4em; margin: 0; font-size: 14px; }
+.form-status.ok { color: #1f8a4c; }
+.form-status.falha { color: #c22f2f; }
+@media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
+
+/* ── Botões ────────────────────────────────────────────────────────────── */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 600 15px/1 var(--fonte-texto); letter-spacing: .02em; text-decoration: none; cursor: pointer;
+  color: var(--acento-texto); background: var(--acento); border: 0; border-radius: 999px;
+  padding: 17px 30px; transition: transform .5s var(--mola), filter .3s, box-shadow .3s;
+  box-shadow: 0 12px 26px -12px rgb(240 78 35 / .7);
+}
+.botao:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.botao[disabled] { opacity: .6; cursor: progress; }
+.botao { position: relative; overflow: hidden; isolation: isolate; }
+/* Brilho que atravessa o botão no hover (só no hover, sem animação contínua) */
+.botao::after {
+  content: ""; position: absolute; inset: -2px; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .4) 50%, transparent 70%);
+  transform: translateX(-130%); transition: transform .9s var(--ease);
+}
+.botao:hover::after, .botao:focus-visible::after { transform: translateX(130%); }
+.botao:active { transform: scale(.97); }
+
+/* Botão com o ícone F da marca: só o ícone aparece; no hover o texto entra e o ícone desliza */
+.botao--avatar { width: 300px; height: 58px; padding: 0; justify-content: flex-start; }
+.botao--cheio { width: 100%; }
+.botao-ava {
+  position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px rgb(247 247 245 / .9), 0 6px 14px rgb(0 0 0 / .35);
+  transition: left .7s var(--mola), transform .7s var(--mola);
+}
+.botao-txt {
+  position: absolute; left: 26px; right: 66px; text-align: left; white-space: nowrap;
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  opacity: 0; transform: translateX(-14px); transition: opacity .45s, transform .7s var(--ease);
+}
+.botao--avatar:hover .botao-ava, .botao--avatar:focus-visible .botao-ava { left: calc(100% - 31px); transform: translate(-50%, -50%) rotate(-10deg) scale(1.08); }
+.botao--avatar:hover .botao-txt, .botao--avatar:focus-visible .botao-txt { opacity: 1; transform: none; transition-delay: .12s; }
+
+/* Versão do topo: menor, carvão com contorno laranja */
+.botao--mini {
+  width: 220px; height: 46px; padding: 0 !important;
+  background: rgb(26 26 26 / .7); color: var(--texto); box-shadow: none;
+  border: 1.5px solid var(--acento) !important;
+}
+.botao--mini .botao-ava { width: 32px; height: 32px; box-shadow: none; }
+.botao--mini .botao-txt { left: 18px; right: 50px; font-size: 11.5px; letter-spacing: .08em; }
+.botao--mini:hover .botao-ava, .botao--mini:focus-visible .botao-ava { left: calc(100% - 24px); }
+.botao--mini:hover { filter: none; }
+
+/* Telas de toque não têm hover: mostra texto e ícone juntos */
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .botao--avatar .botao-ava { left: calc(100% - 31px); }
+  .botao--mini .botao-ava { left: calc(100% - 24px); }
+  .botao--avatar .botao-txt { opacity: 1; transform: none; position: static; letter-spacing: .06em; }
+  .botao--avatar { width: auto; min-width: 220px; max-width: 100%; padding: 0 64px 0 22px; }
+  .botao--mini { min-width: 0; padding: 0 46px 0 16px !important; }
+  .botao--cheio { width: 100%; }
+}
+
+/* ── WhatsApp flutuante ────────────────────────────────────────────────── */
+.whats {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: #25d366; color: #fff; box-shadow: 0 10px 26px rgb(0 0 0 / .2);
+  transform: scale(0); transition: transform .5s var(--mola);
+}
+.whats.visivel { transform: scale(1); }
+.whats:hover { transform: scale(1.07); }
+.whats svg { width: 30px; height: 30px; }
+.whats::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; opacity: 0; animation: pulso 2.6s ease-out 3; }
+@keyframes pulso { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ── Rodapé ────────────────────────────────────────────────────────────── */
+.rodape { padding: 24px var(--gutter) 40px; }
+.rodape-painel { max-width: var(--largura); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--texto-suave); padding: 22px 32px; }
+.rodape-logo { height: 34px; width: auto; }
+.assinatura { text-decoration: none; font-size: 13px; border-bottom: 1.5px solid var(--linha); padding-bottom: 2px; transition: color .3s, border-color .3s; }
+.assinatura:hover { color: var(--acento-forte); border-color: var(--acento); }
+
+/* Aviso de projeto conceitual no contato */
+.aviso-conceito {
+  font-size: 14px; line-height: 1.55; margin: 4px 0 0;
+  padding: 14px 18px; border-left: 4px solid var(--acento);
+  background: rgb(240 78 35 / .08); border-radius: 0 12px 12px 0;
+}
+
+/* ── Revelar ao rolar ──────────────────────────────────────────────────── */
+.revelar { opacity: 0; transform: translateY(40px) scale(.98); transition: opacity .9s var(--ease), transform 1.1s var(--mola); }
+.revelar.visto { opacity: 1; transform: none; }
+
+/* ── Celular ───────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .secao { padding: 15vh var(--gutter); min-height: auto; }
+  .secao-grade, .secao-grade--direita { grid-template-columns: 1fr; }
+  .secao-grade--direita > .painel { grid-column: 1; }
+  .arte--direita, .arte--esquerda { left: 0; right: 0; width: 100%; height: 70%; opacity: .6;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 55%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 55%, transparent); }
+  .momento, .momento--direita { left: var(--gutter); right: var(--gutter); bottom: 10vh; }
+  /* o centralizado também ocupa a largura toda (sem o translate -50%, que o jogava para fora) */
+  .momento--centro { width: auto; transform: translateY(24px); }
+  .momento--centro.ativo { transform: none; }
+  .rotulo { letter-spacing: .18em; }
+  .marca-logo { height: 18px; }
+  /* no celular a logo disputava com o letreiro da fachada: topo sempre com fundo carvão */
+  .topo { background: rgb(26 26 26 / .88); box-shadow: 0 1px 0 var(--linha); padding-block: 12px; }
+  .faixa { --alt: 40px; height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revelar, .momento:first-of-type { opacity: 1; transform: none; filter: none; }
+  .cine { height: 100svh; }
+  .botao--avatar .botao-ava { left: calc(100% - 31px); }
+  .botao--avatar .botao-txt { opacity: 1; transform: none; position: static; letter-spacing: .06em; }
+  .botao--avatar { width: auto; min-width: 220px; padding: 0 64px 0 22px; }
+  .momento:not(:first-of-type), .cine-dica { display: none; }
+}
