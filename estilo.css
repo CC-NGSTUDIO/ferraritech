@@ -21,6 +21,8 @@
   --fonte-texto: "Poppins", system-ui, sans-serif;
 
   --gutter: clamp(18px, 4.4vw, 72px);
+  --raio: clamp(18px, 2vw, 30px);   /* cantos arredondados (o usuário achou o layout quadrado demais) */
+  --respiro: clamp(10px, 1.2vw, 18px); /* folga em volta das fotos arredondadas */
   --largura: 1320px;
   --ease: cubic-bezier(.2, .7, .1, 1);
   --mola: cubic-bezier(.34, 1.56, .64, 1);
@@ -42,7 +44,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; line-height: .98; margin: 0 0 .5em; letter-spacing: -.015em; text-wrap: balance; }
 h1 em, h2 em, .destaque em { font-style: normal; color: var(--acento); }
-h2 { font-size: clamp(40px, 5.4vw, 88px); }
+h2 { font-size: clamp(34px, 4.2vw, 68px); }
 h3 { font-size: clamp(24px, 2.2vw, 34px); }
 p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 strong { color: var(--texto); font-weight: 600; }
@@ -57,7 +59,7 @@ strong { color: var(--texto); font-weight: 600; }
 /* Número da seção gigante e vazado */
 .indice {
   display: block; font-family: var(--fonte-titulo); font-weight: 700; line-height: .8;
-  font-size: clamp(90px, 11vw, 180px); letter-spacing: -.04em; margin-bottom: 18px;
+  font-size: clamp(76px, 8.4vw, 136px); letter-spacing: -.04em; margin-bottom: 14px;
   color: transparent; -webkit-text-stroke: 1.5px rgb(247 247 245 / .22);
 }
 .indice--escuro { -webkit-text-stroke-color: rgb(26 26 26 / .35); }
@@ -93,15 +95,15 @@ strong { color: var(--texto); font-weight: 600; }
 }
 /* Texto grande solto sobre o filme (sem caixa) */
 .momento {
-  position: absolute; left: var(--gutter); bottom: 15vh; max-width: min(860px, calc(100% - 2 * var(--gutter)));
+  position: absolute; left: var(--gutter); bottom: 14vh; max-width: min(640px, calc(100% - 2 * var(--gutter)));
   opacity: 0; transform: translateY(30px); clip-path: inset(0 0 100% 0);
   transition: opacity .5s var(--ease), transform .9s var(--ease), clip-path .9s var(--ease);
   pointer-events: none;
 }
 .momento.ativo { opacity: 1; transform: none; clip-path: inset(-20% -10% -20% -10%); pointer-events: auto; }
-.titulo-abertura { font-size: clamp(46px, 6.8vw, 112px); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: .3em; text-shadow: 0 4px 40px rgb(0 0 0 / .5); }
+.titulo-abertura { font-size: clamp(34px, 4.4vw, 70px); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: .3em; text-shadow: 0 4px 40px rgb(0 0 0 / .5); }
 .apoio { font-size: clamp(15px, 1.15vw, 18px); max-width: 520px; color: rgb(247 247 245 / .86); margin: 0; }
-.destaque { font-family: var(--fonte-titulo); font-weight: 700; text-transform: uppercase; font-size: clamp(38px, 5.6vw, 92px); line-height: .98; letter-spacing: -.02em; color: var(--texto); margin: 0 0 .5em; text-shadow: 0 4px 40px rgb(0 0 0 / .5); }
+.destaque { font-family: var(--fonte-titulo); font-weight: 700; text-transform: uppercase; font-size: clamp(28px, 3.6vw, 58px); line-height: .98; letter-spacing: -.02em; color: var(--texto); margin: 0 0 .5em; text-shadow: 0 4px 40px rgb(0 0 0 / .5); }
 .destaque span { display: block; }
 .destaque:last-child { margin: 0; }
 
@@ -127,7 +129,7 @@ strong { color: var(--texto); font-weight: 600; }
 .faixa {
   --alt: 54px; --bloco: calc(var(--alt) * 1604 / 90);
   height: 64px; overflow: hidden; contain: paint; background: var(--gelo);
-  border-block: 4px solid var(--acento);
+  border-block: 4px solid var(--acento); margin: var(--respiro); border-radius: 999px;
 }
 .faixa-trilho {
   height: 100%; width: calc(100% + var(--bloco));
@@ -143,12 +145,12 @@ strong { color: var(--texto); font-weight: 600; }
 .midia[data-parallax] { will-change: transform; }
 
 /* ── 01 Sobre: tela dividida ───────────────────────────────────────────── */
-.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; border-bottom: 1px solid var(--linha); }
-.split-midia { position: relative; overflow: hidden; min-height: 60vh; }
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.split-midia { position: relative; overflow: hidden; min-height: 60vh; margin: var(--respiro); border-radius: var(--raio); }
 .split-midia .midia { object-position: 80% 50%; }
 .split-midia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, transparent 70%, rgb(26 26 26 / .6)); }
 .split-texto { padding: 16vh var(--gutter) 14vh clamp(32px, 5vw, 96px); align-self: center; max-width: 720px; }
-.split-texto h2 { font-size: clamp(40px, 4.6vw, 76px); }
+.split-texto h2 { font-size: clamp(34px, 3.8vw, 62px); }
 
 /* Ficha técnica em colunas com linhas finas */
 .ficha { display: grid; grid-template-columns: repeat(3, 1fr); margin: 36px 0 0; border-top: 1px solid var(--linha); }
@@ -163,8 +165,8 @@ strong { color: var(--texto); font-weight: 600; }
 
 /* ── 02 Serviços: faixa de cinema + lista em linhas ────────────────────── */
 .servicos { padding: 0 var(--gutter) 16vh; }
-.tela-cinema { position: relative; overflow: hidden; height: clamp(260px, 52vh, 560px); margin: 0 calc(-1 * var(--gutter)) 4vh; }
-.tela-cinema::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--fundo), transparent 22%, transparent 70%, var(--fundo)); }
+.tela-cinema { position: relative; overflow: hidden; height: clamp(260px, 52vh, 560px); margin: var(--respiro) calc(-1 * var(--gutter) + var(--respiro)) 10vh; border-radius: var(--raio); }
+.tela-cinema::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(26 26 26 / .35), transparent 30%, transparent 70%, rgb(26 26 26 / .5)); }
 .cabecalho { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
 .cabecalho h2 { margin: 0; }
 .cabecalho > p { max-width: 460px; justify-self: end; margin: 0; }
@@ -172,15 +174,15 @@ strong { color: var(--texto); font-weight: 600; }
 .linha {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: 90px minmax(220px, 1fr) 1.3fr 48px; gap: 24px; align-items: center;
-  padding: 34px 20px; border-bottom: 1px solid var(--linha);
+  padding: 34px 24px; border-bottom: 1px solid var(--linha);
   transition: color .4s;
 }
 /* fundo laranja que entra da esquerda no hover */
-.linha::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.linha::before { content: ""; position: absolute; inset: 6px 0; z-index: -1; background: var(--acento); border-radius: var(--raio); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 /* seta à direita */
 .linha::after { content: "→"; font-size: 28px; color: var(--acento); justify-self: end; transform: translateX(-10px); opacity: .5; transition: transform .5s var(--ease), opacity .4s, color .4s; }
 .linha-num { font-family: var(--fonte-titulo); font-weight: 700; font-size: 16px; letter-spacing: .1em; color: var(--acento-forte); transition: color .4s; }
-.linha h3 { margin: 0; font-size: clamp(28px, 3vw, 46px); transition: transform .6s var(--ease); }
+.linha h3 { margin: 0; font-size: clamp(26px, 2.5vw, 38px); transition: transform .6s var(--ease); }
 .linha p { margin: 0; font-size: 15px; transition: color .4s; }
 .linha:hover::before { transform: scaleX(1); }
 .linha:hover h3 { transform: translateX(10px); }
@@ -188,7 +190,7 @@ strong { color: var(--texto); font-weight: 600; }
 .linha:hover::after { transform: none; opacity: 1; color: var(--fundo); }
 
 /* ── 03 Como funciona: linha do tempo ──────────────────────────────────── */
-.processo { padding: 16vh var(--gutter); background: var(--fundo-2); border-block: 1px solid var(--linha); }
+.processo { padding: 16vh var(--gutter); background: var(--fundo-2); margin: 0 var(--respiro); border-radius: var(--raio); border: 1px solid var(--linha); }
 .etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
 /* linha que liga as etapas */
 .etapas::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 1px; background: repeating-linear-gradient(to right, rgb(247 247 245 / .3) 0 8px, transparent 8px 16px); }
@@ -203,33 +205,33 @@ strong { color: var(--texto); font-weight: 600; }
 .etapas p { font-size: 15px; margin: 0; }
 
 /* ── 04 Segurança: bloco laranja chapado ───────────────────────────────── */
-.alerta { display: grid; grid-template-columns: 2fr 3fr; min-height: 100vh; }
-.alerta-midia { position: relative; overflow: hidden; min-height: 50vh; }
+.alerta { display: grid; grid-template-columns: 2fr 3fr; min-height: 100vh; gap: var(--respiro); padding: calc(var(--respiro) * 2) var(--respiro); }
+.alerta-midia { position: relative; overflow: hidden; min-height: 50vh; border-radius: var(--raio); }
 .alerta-midia .midia { object-position: 26% 50%; }
-.alerta-bloco { background: var(--acento); color: var(--fundo); padding: 14vh var(--gutter) 12vh clamp(32px, 5vw, 96px); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
-.alerta-bloco h2 { color: var(--fundo); font-size: clamp(46px, 6vw, 100px); text-transform: uppercase; }
+.alerta-bloco { border-radius: var(--raio); background: var(--acento); color: var(--fundo); padding: 14vh var(--gutter) 12vh clamp(32px, 5vw, 96px); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.alerta-bloco h2 { color: var(--fundo); font-size: clamp(36px, 4.4vw, 72px); text-transform: uppercase; }
 .passos { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: p; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--fundo); }
 .passos li { counter-increment: p; padding: 24px 24px 24px 0; border-bottom: 1px solid rgb(26 26 26 / .3); display: grid; grid-template-columns: 52px 1fr; column-gap: 8px; }
 .passos li:nth-child(even) { padding-left: 24px; border-left: 1px solid rgb(26 26 26 / .3); }
 .passos li::before { content: "0" counter(p); grid-row: span 2; font-family: var(--fonte-titulo); font-weight: 700; font-size: 26px; line-height: 1.1; }
 .passos strong { color: var(--fundo); font-size: 18px; font-weight: 700; }
 .passos span { color: rgb(26 26 26 / .78); font-size: 15px; line-height: 1.5; }
-.nota { margin: 32px 0 0; padding: 16px 20px; background: var(--fundo); color: var(--gelo); font-size: 15px; display: inline-flex; align-self: flex-start; gap: 6px; }
+.nota { margin: 32px 0 0; padding: 16px 22px; border-radius: 14px; background: var(--fundo); color: var(--gelo); font-size: 15px; display: block; align-self: flex-start; }
 .nota strong { color: var(--acento); font-size: 18px; }
 
 /* ── 05 Contato: ordem de serviço ──────────────────────────────────────── */
 .contato { position: relative; isolation: isolate; overflow: hidden; padding: 16vh var(--gutter); }
 .contato-fundo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
-.contato::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, var(--fundo) 30%, rgb(26 26 26 / .6)); }
+.contato::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, var(--fundo), transparent 20%, transparent 75%, var(--fundo)), linear-gradient(to right, var(--fundo) 30%, rgb(26 26 26 / .6)); }
 .contato-grade { display: grid; grid-template-columns: 1fr minmax(0, 600px); gap: clamp(40px, 6vw, 110px); align-items: center; }
-.aviso-conceito { font-size: 14px; line-height: 1.55; margin: 32px 0 0; padding: 14px 18px; border-left: 3px solid var(--acento); background: rgb(240 78 35 / .08); }
+.aviso-conceito { font-size: 14px; line-height: 1.55; margin: 32px 0 0; padding: 14px 18px; border-left: 3px solid var(--acento); background: rgb(240 78 35 / .08); border-radius: 0 14px 14px 0; }
 
 /* O formulário é um papel claro, como a etiqueta de manutenção da prancheta */
 .os {
   position: relative; background: var(--gelo); color: var(--fundo);
   padding: clamp(26px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px;
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8);
-  border-top: 6px solid var(--acento);
+  border-radius: var(--raio); border-top: 6px solid var(--acento);
 }
 .os-topo { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--fundo); }
 .os-topo img { width: 48px; height: 48px; border-radius: 50%; }
@@ -239,7 +241,7 @@ strong { color: var(--texto); font-weight: 600; }
 .escolha legend { width: 100%; padding: 0; margin-bottom: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #5d6268; }
 .escolha label { cursor: pointer; }
 .escolha input { position: absolute; opacity: 0; pointer-events: none; }
-.escolha span { display: block; padding: 9px 16px; font-size: 14px; font-weight: 500; border: 1.5px solid rgb(26 26 26 / .25); transition: background .25s, color .25s, border-color .25s; }
+.escolha span { display: block; padding: 9px 18px; font-size: 14px; font-weight: 500; border-radius: 999px; border: 1.5px solid rgb(26 26 26 / .25); transition: background .25s, color .25s, border-color .25s; }
 .escolha label:hover span { border-color: var(--fundo); }
 .escolha input:checked + span { background: var(--fundo); color: var(--gelo); border-color: var(--fundo); }
 .escolha input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
@@ -248,8 +250,8 @@ strong { color: var(--texto); font-weight: 600; }
 .campo label { font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #5d6268; }
 /* campos como linhas de formulário de papel */
 .campo input, .campo textarea {
-  width: 100%; font: inherit; font-size: 16px; color: var(--fundo); background: transparent;
-  border: 0; border-bottom: 1.5px solid rgb(26 26 26 / .35); border-radius: 0; padding: 8px 0; resize: vertical;
+  width: 100%; font: inherit; font-size: 16px; color: var(--fundo); background: rgb(26 26 26 / .05);
+  border: 1.5px solid transparent; border-bottom-color: rgb(26 26 26 / .3); border-radius: 12px 12px 4px 4px; padding: 10px 14px; resize: vertical;
   transition: border-color .3s;
 }
 .campo textarea::placeholder { color: rgb(26 26 26 / .38); }
@@ -265,7 +267,7 @@ strong { color: var(--texto); font-weight: 600; }
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   font: 600 15px/1 var(--fonte-texto); text-decoration: none; cursor: pointer;
-  color: #fff; background: var(--acento); border: 0; border-radius: 4px; /* canto reto: linguagem industrial */
+  color: #fff; background: var(--acento); border: 0; border-radius: 999px;
   padding: 17px 30px; transition: transform .5s var(--mola), filter .3s;
   box-shadow: 0 14px 30px -14px rgb(240 78 35 / .8);
 }
