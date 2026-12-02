@@ -13,7 +13,7 @@
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
-    const momentos = [...cine.querySelectorAll(".momento")];
+    const momentos = [...cine.querySelectorAll(".momento, .capitulo")]; // capítulos do lado acendem junto
     let alvo = 0, atual = 0, desenhado = -1;
 
     const carregar = (i) => {
@@ -75,6 +75,7 @@
         m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
       }
       cine.classList.toggle("andou", p > 0.02);
+      cine.style.setProperty("--p", p.toFixed(4)); // barra de progresso laranja
     };
 
     const quadro = () => {
@@ -92,15 +93,15 @@
     else requestAnimationFrame(quadro);
   }
 
-  /* ── Parallax leve nas artes ──────────────────────────────────────────── */
-  const artes = reduzir ? [] : [...document.querySelectorAll(".arte")];
+  /* ── Parallax leve nas fotos de borda a borda ─────────────────────────── */
+  const artes = reduzir ? [] : [...document.querySelectorAll(".midia")];
   if (artes.length) {
     const mover = () => {
       for (const a of artes) {
         const r = a.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) continue;
         const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        a.style.transform = `translate3d(0, ${(Math.max(-1, Math.min(1, c)) * -36).toFixed(1)}px, 0)`;
+        a.style.transform = `translate3d(0, ${(Math.max(-1, Math.min(1, c)) * -4).toFixed(2)}%, 0)`;
       }
     };
     addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
@@ -124,7 +125,7 @@
     if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
   }), { threshold: 0.18 });
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
-  // Faixas BI BA's: só correm enquanto estão na tela (fora dela não gastam nada)
+  // Faixas de F's: só correm enquanto estão na tela (fora dela não gastam nada)
   const faixas = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("rodando", e.isIntersecting)));
   document.querySelectorAll(".faixa").forEach((f) => faixas.observe(f));
 
@@ -161,6 +162,8 @@
         "",
         `*Nome:* ${d.nome.trim()}`,
         `*WhatsApp:* ${d.telefone.trim()}`,
+        d.aparelho ? `*Aparelho:* ${d.aparelho}` : "",
+        d.servico ? `*Serviço:* ${d.servico}` : "",
         d.mensagem && d.mensagem.trim() ? `*Mensagem:* ${d.mensagem.trim()}` : "",
       ].filter((l, i) => l !== "" || i === 1).join("\n");
 
@@ -168,7 +171,7 @@
       const aba = window.open(url, "_blank");
       if (aba) aba.opener = null;
       else location.href = url; // bloqueador de pop-up: abre na mesma aba
-      form.reset();
+      form.querySelectorAll("input:not([type=radio]), textarea").forEach((c) => (c.value = "")); // mantém as escolhas marcadas
       avisar("Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.", "ok");
     });
   }
