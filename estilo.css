@@ -129,7 +129,7 @@ strong { color: var(--texto); font-weight: 600; }
 .faixa {
   --alt: 54px; --bloco: calc(var(--alt) * 1604 / 90);
   height: 64px; overflow: hidden; contain: paint; background: var(--gelo);
-  border-block: 4px solid var(--acento); margin: var(--respiro); border-radius: 999px;
+  border-block: 4px solid var(--acento); margin: var(--respiro) 0; /* de borda a borda da tela */
 }
 .faixa-trilho {
   height: 100%; width: calc(100% + var(--bloco));
